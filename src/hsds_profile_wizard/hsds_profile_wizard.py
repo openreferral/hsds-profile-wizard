@@ -33,7 +33,7 @@ def get_openapi_url_from_base_url(base_url: str) -> str:
     """
     Given a base_url for a profile, returns a URL which should resolve to that PRofile's openapi.json file if deployed
     """
-    return f"{base_url}/schema/openapi.json"
+    return f"{base_url.rstrip('/')}/schema/openapi.json"
 
 
 def get_cache_directory_path_as_string() -> str:
@@ -288,7 +288,7 @@ def generate_schema_id_from_schema_name_url_and_version(
             )
 
     # Base case
-    return f"{base_url}/{version}/schema/{schema_name}"
+    return f"{cleaned_base_url}/{version}/schema/{schema_name}"
 
 
 # FIXME
